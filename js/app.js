@@ -233,10 +233,10 @@
     return '<section class="view">' +
       '<div class="view-h"><h1>' + t('inv.title') + '</h1><span class="muted small num">' + fill(t('inv.showing'), { n: list.length }) + '</span></div>' +
       '<div class="toolbar"><input class="search" id="q" placeholder="' + t('inv.search') + '" value="' + esc(S.q) + '">' + chips + '</div>' +
-      (list.length ? '<div class="card card-table"><table class="tbl"><thead><tr>' +
+      (list.length ? '<div class="card card-table"><div class="tscroll"><table class="tbl"><thead><tr>' +
         '<th>' + t('th.inv') + '</th><th>' + t('th.cust') + '</th><th class="num">' + t('th.issue') + '</th><th class="num">' + t('th.due') + '</th>' +
         '<th class="num">' + t('th.amount') + '</th><th class="num">' + t('th.paid') + '</th><th class="num">' + t('th.rem') + '</th>' +
-        '<th class="num">' + t('th.od') + '</th><th>' + t('th.state') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        '<th class="num">' + t('th.od') + '</th><th>' + t('th.state') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>'
         : '<p class="empty">' + t('inv.none') + '</p>') +
     '</section>';
   }
@@ -249,12 +249,12 @@
     var arith = d > 0 ? fill(t('det.arith'), { due: fdate(i.due), today: fdate(TODAY), n: d })
                       : fill(t('det.arith.nodue'), { due: fdate(i.due), today: fdate(TODAY), n: Math.abs(d) });
     var pays = paymentsOf(i.id);
-    var payRows = pays.length ? '<table class="tbl"><thead><tr><th>' + t('rcp.no') + '</th><th>' + t('st.date') + '</th><th class="num">' + t('rcp.amount') + '</th><th>' + t('rcp.method') + '</th><th>' + t('rcp.collector') + '</th></tr></thead><tbody>' +
+    var payRows = pays.length ? '<div class="tscroll"><table class="tbl"><thead><tr><th>' + t('rcp.no') + '</th><th>' + t('st.date') + '</th><th class="num">' + t('rcp.amount') + '</th><th>' + t('rcp.method') + '</th><th>' + t('rcp.collector') + '</th></tr></thead><tbody>' +
       pays.map(function (x) {
         return '<tr><td class="mono">' + x.id + '</td><td class="num muted">' + sdate(x.date) + '</td>' +
           '<td class="num"><b>' + money(x.amount) + '</b></td><td>' + esc(x.method) + (x.ref ? ' <span class="sub mono">' + esc(x.ref) + '</span>' : '') + '</td>' +
           '<td class="muted">' + esc(x.collector) + '</td></tr>';
-      }).join('') + '</tbody></table>' : '<p class="empty">' + t('det.nopay') + '</p>';
+      }).join('') + '</tbody></table></div>' : '<p class="empty">' + t('det.nopay') + '</p>';
 
     var prmBlock = prm ? '<div class="prm-card"><div class="prm-h">' + prmPill(promiseState(prm)) +
         '<b class="num">' + money(prm.amount) + '</b></div>' +
@@ -307,14 +307,14 @@
         '<div class="row-act"><button class="mini mini-solid" data-act="pay-form" data-id="' + i.id + '">' + t('act.pay') + '</button></div></li>';
     }).join('');
 
-    var sheet = today.length ? '<table class="tbl"><thead><tr><th>' + t('rcp.no') + '</th><th>' + t('rcp.inv') + '</th><th>' + t('rcp.cust') + '</th>' +
+    var sheet = today.length ? '<div class="tscroll"><table class="tbl"><thead><tr><th>' + t('rcp.no') + '</th><th>' + t('rcp.inv') + '</th><th>' + t('rcp.cust') + '</th>' +
       '<th class="num">' + t('rcp.amount') + '</th><th>' + t('rcp.method') + '</th><th>' + t('rcp.collector') + '</th><th></th></tr></thead><tbody>' +
       today.map(function (p) {
         return '<tr><td class="mono">' + p.id + '</td><td class="mono muted">' + p.inv + '</td>' +
           '<td>' + esc(cust[p.cust].name) + '</td><td class="num"><b>' + money(p.amount) + '</b></td>' +
           '<td>' + esc(p.method) + '</td><td class="muted">' + esc(p.collector) + '</td>' +
           '<td><button class="mini" data-act="receipt" data-id="' + p.id + '">' + t('col.receipt') + '</button></td></tr>';
-      }).join('') + '</tbody></table>' : '<p class="empty">' + t('col.none') + '</p>';
+      }).join('') + '</tbody></table></div>' : '<p class="empty">' + t('col.none') + '</p>';
 
     return '<section class="view">' +
       '<div class="eyebrow">' + t('nav.collect') + '</div>' +
@@ -351,9 +351,9 @@
     }).join('');
     return '<section class="view">' +
       '<div class="view-h"><h1>' + t('cus.title') + '</h1><span class="muted small">' + t('cus.statement') + '</span></div>' +
-      '<div class="card card-table"><table class="tbl"><thead><tr><th>' + t('th.cust') + '</th><th>' + t('th.rep') + '</th>' +
+      '<div class="card card-table"><div class="tscroll"><table class="tbl"><thead><tr><th>' + t('th.cust') + '</th><th>' + t('th.rep') + '</th>' +
       '<th class="num">' + t('th.terms') + '</th><th class="num">' + t('th.balance') + '</th><th class="num">' + t('th.limit') + '</th>' +
-      '<th>' + t('th.use') + '</th><th class="num">' + t('th.oldest') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<th>' + t('th.use') + '</th><th class="num">' + t('th.oldest') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
     '</section>';
   }
   function viewCustomer(id) {
@@ -390,10 +390,10 @@
       '</div>' +
       '<div class="split split-wide">' +
         '<section class="card card-table"><div class="card-h"><h2>' + t('cus.statement') + '</h2></div>' +
-          '<table class="tbl"><thead><tr><th class="num">' + t('st.date') + '</th><th>' + t('st.doc') + '</th>' +
+          '<div class="tscroll"><table class="tbl"><thead><tr><th class="num">' + t('st.date') + '</th><th>' + t('st.doc') + '</th>' +
           '<th class="num">' + t('st.debit') + '</th><th class="num">' + t('st.credit') + '</th><th class="num">' + t('st.balance') + '</th></tr></thead>' +
           '<tbody>' + (rows || '<tr><td colspan="5" class="empty">' + t('st.none') + '</td></tr>') + '</tbody>' +
-          '<tfoot><tr class="sum"><td colspan="4">' + t('st.total') + '</td><td class="num">' + money(o.balance) + '</td></tr></tfoot></table>' +
+          '<tfoot><tr class="sum"><td colspan="4">' + t('st.total') + '</td><td class="num">' + money(o.balance) + '</td></tr></tfoot></table></div>' +
         '</section>' +
         '<aside class="card card-side"><div class="card-h"><h2>' + t('st.aging') + '</h2></div>' +
           '<table class="tbl tbl-tight"><tbody>' + bl.map(function (b) {
@@ -438,8 +438,8 @@
       '<div class="eyebrow">' + t('nav.followups') + '</div>' +
       '<h1>' + t('fol.title') + '</h1>' +
       '<div class="card card-table"><div class="card-h"><h2>' + t('fol.promises') + '</h2><span class="muted small">' + t('fol.promises.sub') + '</span></div>' +
-        '<table class="tbl"><thead><tr><th>' + t('fol.th.inv') + '</th><th>' + t('fol.th.cust') + '</th><th class="num">' + t('fol.th.date') + '</th>' +
-        '<th class="num">' + t('fol.th.amount') + '</th><th>' + t('fol.th.state') + '</th><th>' + t('fol.th.note') + '</th></tr></thead><tbody>' + prmRows + '</tbody></table></div>' +
+        '<div class="tscroll"><table class="tbl"><thead><tr><th>' + t('fol.th.inv') + '</th><th>' + t('fol.th.cust') + '</th><th class="num">' + t('fol.th.date') + '</th>' +
+        '<th class="num">' + t('fol.th.amount') + '</th><th>' + t('fol.th.state') + '</th><th>' + t('fol.th.note') + '</th></tr></thead><tbody>' + prmRows + '</tbody></table></div></div>' +
       '<div class="split">' +
         '<section class="card"><div class="card-h"><h2>' + t('fol.queue') + '</h2></div><p class="muted small">' + t('fol.queue.sub') + '</p><ul class="rows">' + qRows + '</ul></section>' +
         '<section class="card card-table"><div class="card-h"><h2>' + t('fol.log') + '</h2></div>' +
